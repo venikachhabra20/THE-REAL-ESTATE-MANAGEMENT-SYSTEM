@@ -1,120 +1,209 @@
-# Online Real Estate Management System
+# 🏡 Online Real Estate Management System – FindMyprop
 
-A Java-based web application designed to simplify property management and help users explore real estate listings through a clean, user-friendly interface.
+A Java-based web application developed to simplify property management and provide users with an organized platform to explore real estate listings.
 
-## Project Overview
+The system combines a web-based frontend, Java backend technologies, and a MySQL relational database to manage real estate information and user interactions.
 
-The Online Real Estate Management System provides a central platform for displaying property information and organizing real estate-related details. It combines a web interface with Java technologies and a MySQL database.
+## 📌 Project Overview
 
-## Key Features
+**FindMyprop – Online Real Estate Management System** is designed to bring property-related information and management operations together in one platform.
 
-- **Home Page:** Introduction to the real estate platform.
-- **Property Listings:** Browse and view available property information.
-- **Agent Directory:** View real estate agent details.
-- **Contact Page:** Access contact information.
-- **Login and Registration Interfaces:** Pages for user sign-in and account registration.
-- **Database Integration:** MySQL database support for storing and managing project data.
-- **Java Backend:** Uses Java web technologies and Jakarta Servlets.
+It provides a user-friendly interface for exploring properties, viewing agent information, and accessing account-related pages. The backend uses Java Servlets and JDBC to communicate with the MySQL database.
 
-*Note: Features requiring backend authentication or database operations depend on the relevant code and database configuration being implemented and tested.*
+## ✨ Features
 
-## Technologies Used
+### User Interface
+- Home page with project introduction.
+- Property listing and browsing interface.
+- Agent directory.
+- Contact page.
+- User login interface.
+- User registration interface.
+
+### Backend
+- Java-based server-side request handling using Jakarta Servlets.
+- JDBC connectivity with MySQL.
+- Login authentication using BCrypt password hashing.
+- Database connectivity and property data retrieval components.
+
+### Database Management
+- MySQL relational database.
+- Structured user and property records.
+- Database tables for agents, transactions, property images, and favorites.
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Java (JDK 17+) | Backend development |
+| Java 17 | Backend development |
 | HTML5 | Web page structure |
 | CSS3 | Styling and layout |
+| JavaScript | Frontend interactions |
+| Jakarta Servlets 6.0 | Server-side processing |
+| JDBC | Database connectivity |
 | MySQL | Database management |
-| JDBC | Java–database connectivity |
-| Jakarta Servlets | Server-side request handling |
-| Apache Maven | Project build and dependency management |
-| Apache Tomcat 10 | Web application server |
+| Apache Maven | Build and dependency management |
+| Apache Tomcat 10.1 | Web application server |
+| BCrypt (jBCrypt) | Password hashing |
+| Git & GitHub | Version control |
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 THE-REAL-ESTATE-MANAGEMENT-SYSTEM/
+│
 ├── frontend/
+│   └── Frontend interface files
+│
 ├── real_estate.sql/
 │   └── real_estate.sql
+│
 ├── src/
 │   └── main/
 │       ├── java/
+│       │   ├── DBConnection.java
+│       │   ├── LoginServlet.java
+│       │   └── Other backend classes
+│       │
 │       └── webapp/
+│           ├── index.html
+│           ├── login.html
+│           ├── register.html
+│           ├── style.css
+│           └── Other web resources
+│
 ├── pom.xml
+├── .gitignore
 └── README.md
 ```
 
-The exact files inside `src/main/` may vary according to the current project version.
+## 🗄️ Database Design
 
-## Requirements
+**Database Name:** `real_estate_systemdb`
 
-Before running the project, install:
+The database includes the following main tables:
+
+| Table | Description |
+|---|---|
+| USERS | Stores user account information |
+| AGENTS | Stores real estate agent details |
+| PROPERTIES | Stores property information |
+| TRANSACTIONS | Stores transaction records |
+| PROPERTY_IMAGES | Stores property image information |
+| FAVORITES | Maintains users' favorite properties |
+
+The database also includes indexes and views to support structured data retrieval.
+
+### Database Setup
+
+1. Install and start MySQL Server.
+2. Open MySQL Workbench.
+3. Open the SQL script located at:
+
+   `real_estate.sql/real_estate.sql`
+
+4. Execute the SQL script to create the database and its tables.
+5. Verify that `real_estate_systemdb` has been created successfully.
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Install the following software:
 
 - JDK 17 or later
-- MySQL Server and MySQL Workbench
 - Apache Maven
-- Apache Tomcat 10.1 or another compatible Tomcat 10 release
+- MySQL Server
+- MySQL Workbench
+- Apache Tomcat 10.1
+- Visual Studio Code or another Java IDE
 
-## Database Setup
+### 1. Clone the Repository
 
-1. Start MySQL Server and open MySQL Workbench.
-2. Open the SQL script at `real_estate.sql/real_estate.sql`.
-3. Execute the script to create the database and its tables.
-4. Configure the database connection settings for your local environment.
-5. Ensure the database name, username, password, host, and port match your configuration.
+```bash
+git clone https://github.com/venikachhabra20/THE-REAL-ESTATE-MANAGEMENT-SYSTEM.git
+```
 
-**Security:** Never commit database passwords, API keys, or other private credentials to GitHub.
+### 2. Open the Project
 
-## Build the Project
+```bash
+cd THE-REAL-ESTATE-MANAGEMENT-SYSTEM
+```
 
-Open a terminal in the project root directory and run:
+### 3. Configure Database Connection
+
+Configure the database connection in `DBConnection.java`.
+
+Use environment variables for database credentials rather than storing passwords directly in source code.
+
+For Windows PowerShell, configure:
+
+```powershell
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
+```
+
+Make sure the database name, username, password, host, and port match your local MySQL configuration.
+
+### 4. Build the Project
+
+Run the following Maven command from the project root:
 
 ```bash
 mvn clean package
 ```
 
-After a successful build, the WAR file should be generated at:
+After a successful build, Maven generates:
 
 ```text
 target/real-estate.war
 ```
 
-## Run the Application
+### 5. Deploy Using Apache Tomcat
 
-1. Build the project using Maven.
-2. Deploy `target/real-estate.war` to a compatible Apache Tomcat 10 server.
-3. Start Tomcat.
-4. Open the application in your browser.
+1. Copy `target/real-estate.war` into the Tomcat `webapps` directory.
+2. Start the Tomcat server.
+3. Open your browser.
+4. Visit:
 
-Example local URLs:
+```text
+http://localhost:8080/real-estate/
+```
 
-- Home page: `http://localhost:8080/real-estate/`
-- Properties page: `http://localhost:8080/real-estate/properties.html`
-- Properties API: `http://localhost:8080/real-estate/api/properties`
-- Database test endpoint: `http://localhost:8080/real-estate/test-db`
+## 🔐 Security Considerations
 
-These endpoints work only if the corresponding pages, servlets, and database configuration are present and running correctly.
+- BCrypt password hashing is used in the login authentication implementation.
+- Database credentials should be maintained through environment variables.
+- Private credentials and sensitive configuration files should never be committed to a public GitHub repository.
 
-## Project Objectives
+## 🎯 Project Objectives
 
-- Organize real estate property information in one place.
-- Provide a simple interface for exploring property listings.
-- Demonstrate Java web application development.
-- Apply database concepts using MySQL and JDBC.
-- Practice modular project organization and web application deployment.
+- Develop a web-based real estate management platform.
+- Implement Java backend development using Jakarta Servlets.
+- Understand database connectivity using JDBC.
+- Manage structured real estate data using MySQL.
+- Implement user authentication and password security.
+- Apply software development and version control practices.
 
-## Team Members
+## 🚀 Future Enhancements
 
-- Venika Chhabra
+- Complete user registration and account management.
+- Role-based dashboards for administrators, property managers, and tenants.
+- Advanced property search and filtering.
+- Property booking and inquiry management.
+- Improved property management operations.
+- Enhanced validation and security.
+
+## 👩‍💻 Team Members
+
+- **Venika Chhabra**
 - Priyanshi
 - Ananya Roy
 
-## Repository
+## 🔗 Repository
 
-GitHub: https://github.com/venikachhabra20/THE-REAL-ESTATE-MANAGEMENT-SYSTEM
+[GitHub – Online Real Estate Management System](https://github.com/venikachhabra20/THE-REAL-ESTATE-MANAGEMENT-SYSTEM)
 
-## Conclusion
+---
 
-The Online Real Estate Management System is an academic project demonstrating the use of Java web technologies, a web-based user interface, and relational database concepts in a real estate application.
+*Developed as an academic project to demonstrate Java web development, database management, and practical software engineering concepts.*
