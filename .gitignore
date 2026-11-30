@@ -16,3 +16,9 @@ mysql-connector-j-*.jar
 
 # Local database credentials
 .env.*
+
+# Temporary local files
+Desktop - Shortcut.lnk
+TestDB.java
+errorlog.txt
+src/main/java/TestDB.java
